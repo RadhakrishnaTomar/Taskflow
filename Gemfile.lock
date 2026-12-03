@@ -96,6 +96,8 @@ GEM
     bullet (8.3.1)
       activesupport (>= 3.0.0)
       uniform_notifier (~> 1.11)
+    byebug (13.0.0)
+      reline (>= 0.6.0)
     capybara (3.40.0)
       addressable
       matrix
@@ -344,6 +346,7 @@ DEPENDENCIES
   bootsnap
   brakeman
   bullet
+  byebug
   capybara
   cssbundling-rails
   debug
