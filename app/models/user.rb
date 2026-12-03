@@ -1,7 +1,5 @@
 class User < ApplicationRecord
   has_secure_password
-
-  # Normalize email BEFORE validations run so whitespace/uppercase don't break format or uniqueness checks
   before_validation :normalize_email
 
   VALID_EMAIL_REGEX = /\A[\w+\-.]+@[a-z\d\-]+(\.[a-z\d\-]+)*\.[a-z]+\z/i
