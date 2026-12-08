@@ -61,6 +61,7 @@ group :development, :test do
   gem "brakeman"
   gem "rubocop-rails"
   gem "letter_opener" 
+  gem "byebug"
 end
 
 group :development do
