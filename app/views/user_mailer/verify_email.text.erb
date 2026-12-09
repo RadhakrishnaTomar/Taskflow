@@ -1,3 +1,7 @@
-User#verify_email
+Welcome to TaskFlow, <%= @user.name %>!
 
-<%= @greeting %>, find me in app/views/user_mailer/verify_email.text.erb
+Please verify your email address by visiting the link below (expires in 24 hours):
+
+<%= @verification_url %>
+
+If you didn't create a TaskFlow account, you can safely ignore this email.

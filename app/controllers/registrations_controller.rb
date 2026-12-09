@@ -10,7 +10,7 @@ class RegistrationsController < ApplicationController
 
     if @user.save!
       @user.generate_verification_token!
-      # UserMailer.verify_email(@user).deliver_later if defined?(UserMailer)
+      UserMailer.verify_email(@user).deliver_later if defined?(UserMailer)
       redirect_to root_path, notice: "Acccount is Created"
     else
       render :new, status: :unprocessable_entity

@@ -1,24 +1,13 @@
 class UserMailer < ApplicationMailer
+  default from: "TaskFlow <no-reply@taskflow.local>"
 
-  # Subject can be set in your I18n file at config/locales/en.yml
-  # with the following lookup:
-  #
-  #   en.user_mailer.verify_email.subject
-  #
-  def verify_email
-    @greeting = "Hi"
+  def verify_email(user)
+    @user = user
+    @verification_url = verify_email_url(token: @user.verification_token)
 
-    mail to: "to@example.org"
-  end
-
-  # Subject can be set in your I18n file at config/locales/en.yml
-  # with the following lookup:
-  #
-  #   en.user_mailer.password_reset.subject
-  #
-  def password_reset
-    @greeting = "Hi"
-
-    mail to: "to@example.org"
+    mail(
+      to: @user.email,
+      subject: "Verify your TaskFlow email address"
+    )
   end
 end
