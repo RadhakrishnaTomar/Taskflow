@@ -1,0 +1,26 @@
+  <div class="container py-5">
+  <div class="row justify-content-center">
+    <div class="col-md-6 col-lg-5">
+      <div class="card shadow-sm border-0">
+        <div class="card-body p-4">
+          <h4 class="card-title fw-bold mb-1">Resend Verification Email</h4>
+          <p class="text-muted small mb-4">Enter your email address and we'll send you a fresh verification link.</p>
+
+          <%= form_with url: verify_email_resend_path, method: :post, local: true do |f| %>
+            <div class="mb-3">
+              <%= f.label :email, "Email Address", class: "form-label" %>
+              <%= f.email_field :email, class: "form-control", placeholder: "you@example.com", required: true %>
+            </div>
+
+            <%= f.submit "Send Verification Link", class: "btn btn-primary w-100 py-2 fw-semibold" %>
+          <% end %>
+
+          <hr class="my-4">
+          <p class="text-center text-muted small mb-0">
+            <%= link_to "Back to Sign Up", signup_path, class: "text-decoration-none" %>
+          </p>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>

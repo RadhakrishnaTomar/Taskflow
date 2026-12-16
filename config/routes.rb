@@ -13,4 +13,7 @@ Rails.application.routes.draw do
   post "/signup", to: "registrations#create"
 
   get  "/login",  to: "sessions#new",         as: :login
+  get  "/verify_email",        to: "email_verifications#show",   as: :verify_email
+  get "/verify_email/resend",  to: "email_verifications#new",    as: :verify_email_resend
+  post "/verify_email/resend", to: "email_verifications#create"
 end
