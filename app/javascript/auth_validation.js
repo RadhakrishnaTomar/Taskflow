@@ -85,4 +85,30 @@ $(document).ready(function () {
     $btn.prop('disabled', true);
     $btn.find('.spinner-border').removeClass('d-none');
   });
+
+    // Login form validation
+  $('#login-form').on('submit', function (e) {
+    const $email = $('#login_email');
+    const $password = $('#login_password');
+
+    const emailOk = emailRegex.test($email.val().trim())
+      ? setFieldState($email, true, '')
+      : setFieldState($email, false, 'Enter a valid email address.');
+
+    const passOk = $password.val().length > 0
+      ? setFieldState($password, true, '')
+      : setFieldState($password, false, 'Password is required.');
+
+    if (!(emailOk & passOk)) {
+      e.preventDefault();
+      return false;
+    }
+
+    const $btn = $(this).find('button[type="submit"]');
+    $btn.prop('disabled', true);
+    $btn.find('.spinner-border').removeClass('d-none');
+  });
+
+
 });
+
