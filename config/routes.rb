@@ -12,8 +12,16 @@ Rails.application.routes.draw do
   get "/signup", to: "registrations#new",  as: :signup
   post "/signup", to: "registrations#create"
 
-  get  "/login",  to: "sessions#new",         as: :login
+  # get  "/login",  to: "sessions#new",         as: :login
   get  "/verify_email",        to: "email_verifications#show",   as: :verify_email
   get "/verify_email/resend",  to: "email_verifications#new",    as: :verify_email_resend
   post "/verify_email/resend", to: "email_verifications#create"
+
+  get "/login", to: "sessions#new", as: :login
+  post "/login", to: "sessions#create"
+  delete "/logout", to: "sessions#destroy", as: :logout
+
+  get "/dashboard", to: "dashboard#index", as: :dashboard
+
+  resources :password_resets, only: [:new, :create, :edit, :update]
 end
