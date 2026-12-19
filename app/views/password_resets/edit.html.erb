@@ -1,0 +1,49 @@
+<div class="container py-5">
+  <div class="row justify-content-center">
+    <div class="col-md-6 col-lg-5">
+      <div class="card shadow-sm border-0">
+        <div class="card-body p-4">
+          <h4 class="card-title fw-bold mb-1">Set a new password</h4>
+          <p class="text-muted small mb-4">Choose a strong password for <%= @user.email %>.</p>
+
+          <%= form_with model: @user, url: password_reset_path(params[:id]), method: :patch, id: "reset-password-form", novalidate: true do |f| %>
+            <div class="mb-3">
+              <%= f.label :password, "New Password", class: "form-label" %>
+              <div class="input-group has-validation">
+                <%= f.password_field :password,
+                      class: "form-control #{'is-invalid' if @user.errors[:password].any?}",
+                      placeholder: "Min 8 chars (A-Z, a-z, 0-9)",
+                      required: true,
+                      autocomplete: "new-password" %>
+                <button class="btn btn-outline-secondary toggle-password" type="button" data-target="#user_password">
+                  <i class="bi bi-eye"></i>
+                </button>
+                <div class="invalid-feedback"><%= @user.errors[:password].first %></div>
+              </div>
+            </div>
+
+            <div class="mb-4">
+              <%= f.label :password_confirmation, "Confirm New Password", class: "form-label" %>
+              <div class="input-group has-validation">
+                <%= f.password_field :password_confirmation,
+                      class: "form-control #{'is-invalid' if @user.errors[:password_confirmation].any?}",
+                      placeholder: "Re-enter new password",
+                      required: true,
+                      autocomplete: "new-password" %>
+                <button class="btn btn-outline-secondary toggle-password" type="button" data-target="#user_password_confirmation">
+                  <i class="bi bi-eye"></i>
+                </button>
+                <div class="invalid-feedback"><%= @user.errors[:password_confirmation].first %></div>
+              </div>
+            </div>
+
+            <button type="submit" class="btn btn-primary w-100 py-2 fw-semibold">
+              <span class="spinner-border spinner-border-sm me-2 d-none" role="status" aria-hidden="true"></span>
+              Update Password
+            </button>
+          <% end %>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>

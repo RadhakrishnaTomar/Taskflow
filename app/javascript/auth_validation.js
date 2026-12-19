@@ -109,6 +109,17 @@ $(document).ready(function () {
     $btn.find('.spinner-border').removeClass('d-none');
   });
 
+    $('#reset-password-form').on('submit', function (e) {
+    const isValid = Boolean(validatePassword() & validatePasswordConfirmation());
+    if (!isValid) {
+      e.preventDefault();
+      return false;
+    }
+    const $btn = $(this).find('button[type="submit"]');
+    $btn.prop('disabled', true);
+    $btn.find('.spinner-border').removeClass('d-none');
+  });
+
 
 });
 
