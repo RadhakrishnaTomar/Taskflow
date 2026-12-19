@@ -1,2 +1,23 @@
-<h1>Home#index</h1>
-<p>Find me in app/views/home/index.html.erb</p>
+<div class="container py-5">
+  <div class="row align-items-center py-5">
+    <div class="col-lg-7">
+      <span class="badge bg-primary bg-opacity-10 text-primary mb-3 px-3 py-2">
+        Rails 7 • PostgreSQL • AJAX Workspace
+      </span>
+      <h1 class="display-5 fw-bold mb-3">
+        Organize projects &amp; ship tasks faster with TaskFlow.
+      </h1>
+      <p class="lead text-muted mb-4">
+        A collaborative workspace with role-based project sharing, real-time task updates, and clean team workflows.
+      </p>
+      <div class="d-flex gap-3">
+        <% if logged_in? %>
+          <%= link_to "Go to Dashboard", dashboard_path, class: "btn btn-primary btn-lg px-4" %>
+        <% else %>
+          <%= link_to "Get Started Free", signup_path, class: "btn btn-primary btn-lg px-4" %>
+          <%= link_to "Sign In", login_path, class: "btn btn-outline-secondary btn-lg px-4" %>
+        <% end %>
+      </div>
+    </div>
+  </div>
+</div>
