@@ -40,6 +40,18 @@ class User < ApplicationRecord
     )
   end
 
+  def generate_verification_token!
+    update!(reset_password_token: SecureRandom.urlsafe_base64(32), reset_password_sent_at: Time.current)
+  end
+
+  def reset_password_token_expired?
+    reset_password_sent_at.nil? || reset_password_sent_at < 1.hour.ago
+  end
+  
+  def clear_reset_password_token
+    update(reset_password_token: nil, reset_password_sent_at: nil)
+  end
+
   private
 
   def normalize_email
