@@ -1,0 +1,9 @@
+<div id="flash-container" class="position-fixed bottom-0 end-0 p-3" style="z-index: 1080; max-width: 380px;">
+  <% flash.each do |type, message| %>
+    <% next if message.blank? %>
+    <div class="alert <%= flash_alert_class(type) %> alert-dismissible fade show shadow-sm auto-dismiss-alert mb-2" role="alert">
+      <%= message %>
+      <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
+    </div>
+  <% end %>
+</div>
