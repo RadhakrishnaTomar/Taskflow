@@ -1,17 +1,50 @@
 <!DOCTYPE html>
 <html>
   <head>
-    <title>Taskflow</title>
+    <title>TaskFlow</title>
     <meta name="viewport" content="width=device-width,initial-scale=1">
     <%= csrf_meta_tags %>
     <%= csp_meta_tag %>
-    <script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
 
     <%= stylesheet_link_tag "application", "data-turbo-track": "reload" %>
+    <script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
     <%= javascript_importmap_tags %>
   </head>
 
-  <body>
-    <%= yield %>
+  <body class="bg-light min-vh-100 d-flex flex-column">
+    <%= render "shared/navbar" %>
+
+    <% if logged_in? %>
+      <div class="container-fluid flex-grow-1">
+        <div class="row min-vh-100">
+          <!-- Desktop Sidebar -->
+          <aside class="col-md-3 col-lg-2 bg-white border-end d-none d-md-block p-0">
+            <%= render "shared/sidebar" %>
+          </aside>
+
+          <!-- Mobile Offcanvas Sidebar -->
+          <div class="offcanvas offcanvas-start d-md-none" tabindex="-1" id="mobileSidebar">
+            <div class="offcanvas-header border-bottom">
+              <h5 class="offcanvas-title fw-bold">TaskFlow</h5>
+              <button type="button" class="btn-close" data-bs-dismiss="offcanvas"></button>
+            </div>
+            <div class="offcanvas-body p-0">
+              <%= render "shared/sidebar" %>
+            </div>
+          </div>
+
+          <!-- Main Authenticated Content -->
+          <main class="col-md-9 col-lg-10 p-4">
+            <%= yield %>
+          </main>
+        </div>
+      </div>
+    <% else %>
+      <main class="flex-grow-1">
+        <%= yield %>
+      </main>
+    <% end %>
+
+    <%= render "shared/flash" %>
   </body>
 </html>

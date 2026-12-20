@@ -1,0 +1,17 @@
+<div class="d-flex flex-column p-3 h-100">
+  <span class="text-uppercase text-muted fw-semibold small mb-2 px-3">Workspace</span>
+  <ul class="nav nav-pills flex-column gap-1 mb-auto">
+    <li class="nav-item">
+      <%= link_to dashboard_path, class: nav_link_class(dashboard_path) do %>
+        <i class="bi bi-speedometer2"></i>
+        <span>Dashboard</span>
+      <% end %>
+    </li>
+    <li class="nav-item">
+      <%= link_to "#", class: "nav-link d-flex align-items-center gap-2 rounded px-3 py-2 text-dark" do %>
+        <i class="bi bi-folder2-open"></i>
+        <span>Projects</span>
+      <% end %>
+    </li>
+  </ul>
+</div>
