@@ -62,6 +62,7 @@ group :development, :test do
   gem "rubocop-rails"
   gem "letter_opener" 
   gem "byebug"
+  gem "pundit", "~> 2.3"
 end
 
 group :development do
