@@ -1,4 +1,8 @@
 class User < ApplicationRecord
+
+  has_many :projects, dependent: :destroy
+  has_many :project_memberships, dependent: :destroy
+  has_many :shared_projects, through: :project_memberships, source: :project
   has_secure_password
   before_validation :normalize_email
 
